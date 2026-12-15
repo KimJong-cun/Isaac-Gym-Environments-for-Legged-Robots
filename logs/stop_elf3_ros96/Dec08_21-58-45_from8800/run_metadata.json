@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "task": "elf3_stop_ros96",
+  "seed": 1,
+  "git_commit": null,
+  "robot_asset": "/home/kim/isaacgym/legged_gym-master/resources/robots/elf3/elf3_dof31/urdf/elf3_walk_self_collision.urdf",
+  "robot_asset_sha256": "c6520c1fcd4b2263dbc285a3650d36e9dba42e0d609d014053b766d10a9de477",
+  "resume_from": "/home/kim/isaacgym/legged_gym-master/logs/stop_elf3_gait/Dec08_12-41-40_/model_8800.pt",
+  "num_envs": 1024,
+  "physics_dt_s": 0.004999999888241291,
+  "control_dt_s": 0.019999999552965164,
+  "reward_scales": {
+    "action_rate": -0.01,
+    "ang_vel_xy": -0.05,
+    "base_height": -4.0,
+    "collision": -1.0,
+    "dof_acc": -3.75e-07,
+    "dof_pos_limits": -1.0,
+    "dof_vel": -0.0,
+    "feet_air_time": 0.0,
+    "feet_stumble": -0.0,
+    "lin_vel_z": -2.0,
+    "orientation": -2.0,
+    "stand_still": -0.0,
+    "stop_contact": 1.0,
+    "stop_foot_drag": -0.1,
+    "stop_slowdown": 0.1,
+    "stop_stand_base_motion": 2.5,
+    "stop_stand_contact": 2.5,
+    "stop_stand_feet_flat": 2.5,
+    "stop_stand_foot_drag": -0.2,
+    "stop_stand_stillness": 2.0,
+    "stop_swing_clearance": -20.0,
+    "termination": -25.0,
+    "torques": -1e-05,
+    "tracking_ang_vel": 1.0,
+    "tracking_lin_vel": 1.5,
+    "walk_arm_torso_clearance": 0.0,
+    "walk_contact": 1.0,
+    "walk_elbow_limit": -1.0,
+    "walk_foot_drag": -0.8,
+    "walk_hip_roll_limit": -3.0,
+    "walk_shoulder_pitch_limit": -0.25,
+    "walk_shoulder_roll_limit": -3.0,
+    "walk_shoulder_yaw_limit": -0.25,
+    "walk_straight_knee": 0.1,
+    "walk_swing_clearance": -25.0,
+    "walk_waist_yaw": -2.0,
+    "walk_wrist_limit": -0.25
+  },
+  "reward_parameters": {
+    "arm_torso_clearance_m": 0.02,
+    "arm_torso_deficit_scale_m": 0.04,
+    "base_height_target": 1.03,
+    "max_contact_force": 100.0,
+    "only_positive_rewards": true,
+    "soft_dof_pos_limit": 0.9,
+    "soft_dof_vel_limit": 1.0,
+    "soft_torque_limit": 1.0,
+    "tracking_sigma": 0.25
+  },
+  "gait": {
+    "contact_force_threshold": 5.0,
+    "cycle_time": 1.0,
+    "elbow_deadband_deg": 15.0,
+    "hip_roll_deadband_deg": 5.0,
+    "shoulder_pitch_deadband_deg": 25.0,
+    "shoulder_roll_deadband_deg": 5.0,
+    "shoulder_yaw_deadband_deg": 20.0,
+    "stance_knee_target": 0.2,
+    "stance_knee_width": 0.25,
+    "stance_ratio": 0.6,
+    "swing_clearance": 0.06,
+    "waist_yaw_deadband_deg": 10.0,
+    "wrist_deadband_deg": 10.0
+  },
+  "stop": {
+    "slowdown_sigma_m_s": 0.15,
+    "slowdown_time_s": 0.6,
+    "stand_base_spin_sigma_rad_s": 0.5,
+    "stand_hold_s": 1.5,
+    "stand_joint_speed_sigma_rad_s": 0.5,
+    "stand_speed_limit_m_s": 0.1,
+    "walk_only_probability": 0.2,
+    "walk_time_range_s": [
+      3.0,
+      7.0
+    ]
+  },
+  "termination_parameters": {
+    "episode_length_s": 20,
+    "min_base_height": 0.75,
+    "max_base_tilt_deg": 45.0,
+    "terminate_after_contacts_on": [
+      "torso_link",
+      "head"
+    ]
+  },
+  "penalize_contacts_on": [
+    "hip_y_link",
+    "knee_y_link",
+    "wrist",
+    "shoulder"
+  ],
+  "control": {
+    "action_scale": 0.25,
+    "control_type": "P",
+    "damping": {
+      "waist_y": 6.904,
+      "waist_x": 10.356,
+      "waist_z": 11.231,
+      "hip_y": 11.231,
+      "hip_x": 11.231,
+      "hip_z": 3.452,
+      "knee_y": 11.231,
+      "ankle_y": 2.132,
+      "ankle_x": 1.0,
+      "shoulder_y": 3.452,
+      "shoulder_x": 3.452,
+      "shoulder_z": 1.066,
+      "elbow_y": 3.452,
+      "wrist": 1.066,
+      "head": 1.066
+    },
+    "decimation": 4,
+    "stiffness": {
+      "waist_y": 108.448,
+      "waist_x": 162.672,
+      "waist_z": 176.421,
+      "hip_y": 176.421,
+      "hip_x": 176.421,
+      "hip_z": 54.224,
+      "knee_y": 176.421,
+      "ankle_y": 33.493,
+      "ankle_x": 10.0,
+      "shoulder_y": 54.224,
+      "shoulder_x": 54.224,
+      "shoulder_z": 16.747,
+      "elbow_y": 54.224,
+      "wrist": 16.747,
+      "head": 16.747
+    }
+  },
+  "commands": {
+    "curriculum": false,
+    "heading_command": false,
+    "heading_hold_gain": 0.5,
+    "heading_hold_max_yaw_rate": 0.25,
+    "hold_start_heading": true,
+    "max_curriculum": 1.0,
+    "num_commands": 4,
+    "ranges": {
+      "ang_vel_yaw": [
+        0.0,
+        0.0
+      ],
+      "heading": [
+        -3.14,
+        3.14
+      ],
+      "lin_vel_x": [
+        0.25,
+        0.5
+      ],
+      "lin_vel_y": [
+        0.0,
+        0.0
+      ]
+    },
+    "resampling_time": 10.0
+  },
+  "terrain": {
+    "border_size": 25,
+    "curriculum": false,
+    "dynamic_friction": 1.0,
+    "horizontal_scale": 0.1,
+    "max_init_terrain_level": 5,
+    "measure_heights": false,
+    "measured_points_x": [
+      -0.8,
+      -0.7,
+      -0.6,
+      -0.5,
+      -0.4,
+      -0.3,
+      -0.2,
+      -0.1,
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8
+    ],
+    "measured_points_y": [
+      -0.5,
+      -0.4,
+      -0.3,
+      -0.2,
+      -0.1,
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "mesh_type": "plane",
+    "num_cols": 20,
+    "num_rows": 10,
+    "restitution": 0.0,
+    "selected": false,
+    "slope_treshold": 0.75,
+    "static_friction": 1.0,
+    "terrain_kwargs": null,
+    "terrain_length": 8.0,
+    "terrain_proportions": [
+      0.1,
+      0.1,
+      0.35,
+      0.25,
+      0.2
+    ],
+    "terrain_width": 8.0,
+    "vertical_scale": 0.005
+  },
+  "domain_randomization": {
+    "added_mass_range": [
+      -1.0,
+      1.0
+    ],
+    "friction_range": [
+      0.5,
+      1.25
+    ],
+    "max_push_vel_xy": 0.15,
+    "push_interval": 401.0,
+    "push_interval_s": 8.0,
+    "push_robots": true,
+    "randomize_base_mass": false,
+    "randomize_friction": true,
+    "randomize_pd_gains": false
+  },
+  "training": {
+    "algorithm": {
+      "clip_param": 0.2,
+      "desired_kl": 0.01,
+      "entropy_coef": 0.01,
+      "gamma": 0.99,
+      "lam": 0.95,
+      "learning_rate": 0.001,
+      "max_grad_norm": 1.0,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "schedule": "adaptive",
+      "use_clipped_value_loss": true,
+      "value_loss_coef": 1.0
+    },
+    "init_member_classes": {},
+    "policy": {
+      "activation": "elu",
+      "actor_hidden_dims": [
+        512,
+        256,
+        128
+      ],
+      "critic_hidden_dims": [
+        512,
+        256,
+        128
+      ],
+      "init_noise_std": 0.5
+    },
+    "runner": {
+      "algorithm_class_name": "PPO",
+      "checkpoint": -1,
+      "experiment_name": "stop_elf3_ros96",
+      "init_at_random_ep_len": false,
+      "init_checkpoint": "{LEGGED_GYM_ROOT_DIR}/logs/stop_elf3_gait/Dec08_12-41-40_/model_8800.pt",
+      "load_run": -1,
+      "max_iterations": 300,
+      "num_steps_per_env": 24,
+      "policy_class_name": "ActorCritic",
+      "remap_init_checkpoint": true,
+      "resume": false,
+      "resume_path": null,
+      "run_name": "from8800",
+      "save_interval": 50
+    },
+    "runner_class_name": "OnPolicyRunner",
+    "seed": 1
+  }
+}
